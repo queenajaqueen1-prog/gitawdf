@@ -1,13 +1,7 @@
 export default {
-  async fetch(request, env, ctx) {
-    // Log ringkas, jangan log header Authorization, cookie, atau secret
+  async fetch(request, env) {
     const url = new URL(request.url);
-    console.log("request", {
-      method: request.method,
-      path: url.pathname,
-      country: request.cf?.country,
-    });
-
+    console.log("request", { method: request.method, path: url.pathname });
     return env.ASSETS.fetch(request);
   },
 };
